@@ -9,15 +9,8 @@ at-risk account detection, and CSV report exports.
 **Easiest (no install): open `dist/crm-analytics.html`** by double-clicking it. It is one self-contained
 file (charts and data engine included) and works offline. Rebuild it with `python build_standalone.py`.
 
-**Full version with Python backend:**
-```bash
-pip install -r requirements.txt     # Python 3.8+
-python run.py                       # starts the server and opens http://127.0.0.1:8000
-# or: uvicorn app.main:app --reload   (API docs at /docs)
-pytest                              # 19 Python tests
-node --test tests/import_core.test.js   # 6 import tests (needs Node 18+)
-python -m app.seed                  # re-generate demo data any time
-```
+
+
 Troubleshooting: if `pip` is not found use `python -m pip`; on Windows use `py` instead of `python`;
 if port 8000 is busy, change `PORT` in `run.py`.
 
@@ -34,7 +27,6 @@ Required deal columns: Account/Company, Stage, Amount, Created date. Dates are r
 
 Where the data goes: the no-install file keeps it in your browser only (it persists across reloads on that browser). The Python version stores it in `crm.db` via `POST /api/import`.
 
-## What it measures
 
 | Metric | Definition |
 |---|---|
@@ -49,29 +41,6 @@ Where the data goes: the no-install file keeps it in your browser only (it persi
 
 Stage probabilities live in `app/db.py` (`STAGE_PROB`); tune them to your own historical conversion.
 
-## API
-
-| Endpoint | Purpose |
-|---|---|
-| `GET /api/dashboard?start&end&owner_id` | Everything the dashboard shows, in one call |
-| `GET /api/segments?by=industry\|size\|region` | Revenue by account segment |
-| `GET /api/at-risk?inactive_days=60` | At-risk accounts |
-| `GET /api/reports/{leaderboard,lead_sources,revenue_trend,forecast,at_risk,opportunities}.csv` | CSV exports |
-| `GET/POST /api/opportunities`, `PATCH /api/opportunities/{id}/stage` | Manage deals (closing a deal stamps `closed_at`, so analytics update immediately) |
-| `POST /api/leads`, `POST /api/leads/{id}/convert` | Manage leads |
-| `GET /api/accounts?q=`, `GET /api/reps` | Lookups |
-| `POST /api/import`, `POST /api/import/reset` | Replace all data with an imported model / restore sample data |
-
-## Layout
-
-```
-app/db.py          schema, stages, stage probabilities
-app/seed.py        reproducible demo data (6 reps, 120 accounts, 420 deals, 800 leads)
-app/analytics.py   all metrics, pure functions over a sqlite connection
-app/main.py        FastAPI routes + CSV reports
-app/static/        dashboard, Excel import dialog (import-core.js = parsing logic, import-ui.js = dialog) (Chart.js bundled locally in static/vendor, no internet needed)
-tests/             hand-computed analytics tests + API tests
-```
 
 ## Notes / next steps
 
