@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM Analytics &amp; Reporting</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/vendor/xlsx.full.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>CRM Analytics <span>&amp; Reporting</span></h1>
+  <form id="filters">
+    <label>From <input type="date" id="start"></label>
+    <label>To <input type="date" id="end"></label>
+    <label>Rep <select id="owner"><option value="">All reps</option></select></label>
+    <button type="submit">Apply</button>
+    <button type="button" id="importBtn" class="ghost">Import Excel</button>
+    <select id="preset">
+      <option value="">Quick range…</option>
+      <option value="30">Last 30 days</option>
+      <option value="90">Last 90 days</option>
+      <option value="365">Last 12 months</option>
+      <option value="all">All time</option>
+    </select>
+  </form>
+</header>
+
+<main>
+  <section id="kpis" class="kpis"></section>
+
+  <section class="grid">
+    <div class="card wide"><h2>Revenue trend (closed won vs lost)</h2><canvas id="trend"></canvas></div>
+    <div class="card"><h2>Pipeline by stage</h2><canvas id="funnel"></canvas></div>
+    <div class="card wide"><h2>Forecast: weighted pipeline by expected close</h2><canvas id="forecast"></canvas></div>
+    <div class="card"><h2>Revenue by industry</h2><canvas id="segments"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Sales leaderboard</h2><a class="export" data-report="leaderboard">Export CSV</a></div>
+    <table id="leaderboard"></table>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Lead source performance</h2><a class="export" data-report="lead_sources">Export CSV</a></div>
+    <table id="sources"></table>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>At-risk accounts (no activity in 60+ days)</h2><a class="export" data-report="at_risk">Export CSV</a></div>
+    <table id="atrisk"></table>
+  </section>
+
+  <section class="card">
+    <h2>More reports</h2>
+    <p class="exports">
+      <a class="export" data-report="revenue_trend">Revenue trend</a>
+      <a class="export" data-report="forecast">12-month forecast</a>
+      <a class="export" data-report="opportunities">All opportunities</a>
+    </p>
+  </section>
+</main>
+<dialog id="importDlg">
+  <div class="dlg-head"><h2>Import your data from Excel</h2><button type="button" class="ghost" id="impClose" aria-label="Close">✕</button></div>
+  <div id="impBody"></div>
+</dialog>
+<script src="/static/app.js"></script>
+<script src="/static/import-core.js"></script>
+<script src="/static/import-ui.js"></script>
+</body>
+</html>
